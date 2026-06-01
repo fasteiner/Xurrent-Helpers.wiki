@@ -1,36 +1,64 @@
 # Export-XurrentKnowledgeArticle
 
 ## SYNOPSIS
-Exports Xurrent knowledge articles from Markdown files to a CSV import file.
+Exports Xurrent knowledge articles from Markdown files or objects to a CSV import file.
 
 ## SYNTAX
 
+### FromFolder (Default)
 ```
-Export-XurrentKnowledgeArticle [-Folder] <String> [[-Service] <String>] [[-ServiceInstances] <String>]
- [[-OutputPath] <String>] [[-EnvFile] <String>] [-WhatIf] [-Confirm]
+Export-XurrentKnowledgeArticle -Folder <String> [-Service <String>] [-ServiceInstances <String>]
+ [-OutputPath <String>] [-EnvFile <String>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
+### FromObjects
+```
+Export-XurrentKnowledgeArticle -InputObject <Object[]> [-OutputPath <String>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
 ## DESCRIPTION
-Scans a folder recursively for *KnowledgeArticle.md files and writes a CSV in the
-Xurrent / 4me bulk-import format.
-Subject is read from the first H1 heading,
+Accepts either a folder path (scanned recursively for *KnowledgeArticle.md files) or an
+array of pre-built article objects (e.g.
+the output of ConvertTo-XurrentKnowledgeArticle)
+and writes a CSV in the Xurrent / 4me bulk-import format.
+
+When using the Folder parameter set, Subject is read from the first H1 heading,
 Description and Instructions from same-named ## sections, Keywords from a
 **Keywords:** line.
 Service and ServiceInstances can be set via parameters or
 loaded from a .env file (SERVICE and SERVICE_INSTANCES keys).
 
+When using the InputObject parameter set the objects are exported as-is; Service,
+ServiceInstances, and EnvFile parameters are not applicable.
+
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Export-KnowledgeArticle -Folder .\ACS -Service 'techwork automator' -ServiceInstances 'techwork automator for ACS'
+Export-XurrentKnowledgeArticle -Folder .\ACS -Service 'techwork automator' -ServiceInstances 'techwork automator for ACS'
 ```
 
 ### EXAMPLE 2
 ```
-Export-KnowledgeArticle -Folder .\TTTech
+Export-XurrentKnowledgeArticle -Folder .\TTTech
 Loads SERVICE and SERVICE_INSTANCES from .env in the current directory.
+```
+
+### EXAMPLE 3
+```
+Get-ChildItem -Recurse -Filter '*KnowledgeArticle.md' |
+    ConvertTo-XurrentKnowledgeArticle -Service 'techwork automator' -ServiceInstances 'ACS' |
+    Export-XurrentKnowledgeArticle -OutputPath .\out.csv
+Pipes pre-converted article objects directly into the export.
+```
+
+### EXAMPLE 4
+```
+$articles = ConvertTo-XurrentKnowledgeArticle -File .\MyArticleKnowledgeArticle.md -Service 'svc' -ServiceInstances 'inst'
+Export-XurrentKnowledgeArticle -InputObject $articles
+Passes an object array directly without pipeline.
 ```
 
 ## PARAMETERS
@@ -41,11 +69,11 @@ Defaults to .env in the current working directory when that file exists.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: FromFolder
 Aliases:
 
 Required: False
-Position: 5
+Position: Named
 Default value: (Join-Path (Get-Location).Path '.env')
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -56,13 +84,30 @@ Path to the folder to scan recursively for *KnowledgeArticle.md files.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: FromFolder
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
 Default value: None
 Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -InputObject
+One or more knowledge article objects (as returned by ConvertTo-XurrentKnowledgeArticle)
+to export directly without scanning a folder.
+Accepts pipeline input.
+
+```yaml
+Type: Object[]
+Parameter Sets: FromObjects
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
@@ -76,7 +121,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 4
+Position: Named
 Default value: (Join-Path (Get-Location).Path 'import-knowledge_articles.csv')
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -89,11 +134,11 @@ Can also be supplied via SERVICE= in a .env file.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: FromFolder
 Aliases:
 
 Required: False
-Position: 2
+Position: Named
 Default value: Techwork automator
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -105,11 +150,11 @@ Can be supplied via SERVICE_INSTANCES= in a .env file; prompts interactively if 
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: FromFolder
 Aliases:
 
 Required: False
-Position: 3
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
