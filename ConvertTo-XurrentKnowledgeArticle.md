@@ -13,8 +13,8 @@ ConvertTo-XurrentKnowledgeArticle [-File] <Object> [-Service] <String> [-Service
 ## DESCRIPTION
 Reads a *KnowledgeArticle.md file and extracts the Subject (first H1 heading),
 Description (## Description section), Instructions (## Instructions section),
-and Keywords (**Keywords:** line) into a PSCustomObject formatted for the
-Xurrent / 4me bulk-import CSV schema.
+Keywords (**Keywords:** line), and ID (**ID:** line) into a PSCustomObject formatted
+for the Xurrent / 4me bulk-import CSV schema.
 
 ## EXAMPLES
 
