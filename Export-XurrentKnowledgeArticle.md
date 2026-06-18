@@ -113,6 +113,9 @@ Accept wildcard characters: False
 
 ### -OutputPath
 Full path of the CSV file to write.
+When only a directory is supplied (or the
+path ends with a directory separator), the default file name
+import-knowledge_articles.csv is appended automatically.
 Defaults to import-knowledge_articles.csv in the current working directory.
 
 ```yaml
@@ -122,7 +125,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: (Join-Path (Get-Location).Path 'import-knowledge_articles.csv')
+Default value: (Get-Location).Path
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
