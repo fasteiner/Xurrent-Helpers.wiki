@@ -23,6 +23,9 @@ Accepts either a folder path (scanned recursively for *KnowledgeArticle.md files
 array of pre-built article objects (e.g.
 the output of ConvertTo-XurrentKnowledgeArticle)
 and writes a CSV in the Xurrent / 4me bulk-import format.
+The CSV is encoded as
+UTF-8 without a byte-order mark (BOM); a BOM makes Xurrent reject the file with
+"Illegal quoting in line 1".
 
 When using the Folder parameter set, Subject is read from the first H1 heading,
 Description and Instructions from same-named ## sections, Keywords from a

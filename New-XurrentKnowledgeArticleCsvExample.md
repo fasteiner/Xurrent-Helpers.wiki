@@ -15,6 +15,8 @@ Writes a CSV file with all columns required by the Xurrent / 4me bulk-import sch
 for knowledge articles, pre-filled with one illustrative example row.
 Use it as a
 reference or starting point before populating real data via Export-KnowledgeArticle.
+The CSV is encoded as UTF-8 without a byte-order mark (BOM); a BOM makes Xurrent
+reject the file with "Illegal quoting in line 1".
 
 ## EXAMPLES
 
