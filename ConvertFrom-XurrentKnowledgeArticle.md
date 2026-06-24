@@ -13,7 +13,8 @@ ConvertFrom-XurrentKnowledgeArticle [-InputObject] <PSObject> [[-Path] <String>]
 ## DESCRIPTION
 Takes a PSCustomObject in the Xurrent / 4me bulk-import CSV schema (as produced
 by Import-Csv or ConvertTo-XurrentKnowledgeArticle) and writes a *KnowledgeArticle.md
-file with the correct structure: H1 for Subject, **ID:** line, **Keywords:** line, and
+file with the correct structure: H1 for Subject, **ID:**, **Service:**,
+**Service Instances:**, and **Keywords:** metadata lines, plus
 ## Description and ## Instructions sections.
 Accepts pipeline input for batch processing
 of CSV rows.
@@ -35,8 +36,9 @@ ConvertFrom-XurrentKnowledgeArticle -InputObject $row -Path .\Output
 ## PARAMETERS
 
 ### -InputObject
-A PSCustomObject with ID, Subject, Description, Instructions, and Keywords properties,
-matching the Xurrent knowledge article CSV schema.
+A PSCustomObject with ID, Service, Service Instances, Subject, Description,
+Instructions, and Keywords properties, matching the Xurrent knowledge article CSV
+schema.
 Accepts pipeline input.
 
 ```yaml

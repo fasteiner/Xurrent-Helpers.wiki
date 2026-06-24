@@ -13,8 +13,11 @@ ConvertTo-XurrentKnowledgeArticle [-File] <Object> [-Service] <String> [-Service
 ## DESCRIPTION
 Reads a *KnowledgeArticle.md file and extracts the Subject (first H1 heading),
 Description (## Description section), Instructions (## Instructions section),
-Keywords (**Keywords:** line), and ID (**ID:** line) into a PSCustomObject formatted
+Keywords (**Keywords:** line), ID (**ID:** line), Service (**Service:** line),
+and Service Instances (**Service Instances:** line) into a PSCustomObject formatted
 for the Xurrent / 4me bulk-import CSV schema.
+Service metadata from the Markdown
+prelude is used first; the Service and ServiceInstances parameters are fallbacks.
 
 ## EXAMPLES
 
