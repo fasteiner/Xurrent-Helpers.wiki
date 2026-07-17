@@ -153,7 +153,12 @@ Accept wildcard characters: False
 
 ### -ServiceInstances
 Xurrent service instance name(s) for the Service Instances column.
-Can be supplied via SERVICE_INSTANCES= in a .env file; prompts interactively if still empty.
+Optional - the Xurrent
+API does not require a value.
+Can be supplied via SERVICE_INSTANCES= in a .env file.
+When
+omitted, a warning is written because the article(s) will then be visible to every
+specialist covered for the service rather than scoped to one instance.
 
 ```yaml
 Type: String

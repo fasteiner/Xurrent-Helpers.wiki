@@ -6,7 +6,7 @@ Converts a Markdown knowledge article file to a Xurrent import object.
 ## SYNTAX
 
 ```
-ConvertTo-XurrentKnowledgeArticle [-File] <Object> [-Service] <String> [-ServiceInstances] <String>
+ConvertTo-XurrentKnowledgeArticle [-File] <Object> [-Service] <String> [[-ServiceInstances] <String>]
  [<CommonParameters>]
 ```
 
@@ -68,13 +68,14 @@ Accept wildcard characters: False
 
 ### -ServiceInstances
 The Xurrent service instance name(s) for the Service Instances column.
+Optional - the Xurrent API does not require a value.
 
 ```yaml
 Type: String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: 3
 Default value: None
 Accept pipeline input: False

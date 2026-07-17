@@ -1,3 +1,3 @@
-**Last updated:** 2026-07-17T21:28:33Z
-**Version:** 0.6.0
+**Last updated:** 2026-07-17T22:09:43Z
+**Version:** 0.7.0
 
