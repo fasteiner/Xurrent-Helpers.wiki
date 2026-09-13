@@ -33,6 +33,9 @@ Description and Instructions from same-named ## sections, Keywords from a
 Service and ServiceInstances can be set via parameters or loaded from a .env file
 (SERVICE and SERVICE_INSTANCES keys) and are used as fallbacks when the Markdown
 file does not provide service metadata.
+A warning naming the article's Subject is
+written for each article whose effective Service Instances value is empty after
+applying the fallback.
 
 When using the InputObject parameter set the objects are exported as-is; Service,
 ServiceInstances, and EnvFile parameters are not applicable.
@@ -156,9 +159,11 @@ Xurrent service instance name(s) for the Service Instances column.
 Optional - the Xurrent
 API does not require a value.
 Can be supplied via SERVICE_INSTANCES= in a .env file.
-When
-omitted, a warning is written because the article(s) will then be visible to every
-specialist covered for the service rather than scoped to one instance.
+The
+value is a fallback for articles without their own **Service Instances:** Markdown
+metadata; a warning naming the article's Subject is written for each article whose
+effective Service Instances value is empty, because that article will then be visible
+to every specialist covered for the service rather than scoped to one instance.
 
 ```yaml
 Type: String

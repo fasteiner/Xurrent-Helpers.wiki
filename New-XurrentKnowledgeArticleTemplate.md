@@ -12,20 +12,22 @@ New-XurrentKnowledgeArticleTemplate [-Name] <String> [[-Path] <String>]
 
 ## DESCRIPTION
 Writes a *KnowledgeArticle.md template to the specified folder with the correct
-structure expected by ConvertTo-KnowledgeArticle: an H1 heading for the Subject,
-a **Keywords:** line, and ## Description and ## Instructions sections.
+structure expected by ConvertTo-XurrentKnowledgeArticle: an H1 heading for the
+Subject, empty **ID:**, **Service:**, and **Service Instances:** metadata lines
+(left blank so the ConvertTo fallbacks still apply), a **Keywords:** line, and
+## Description and ## Instructions sections.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-New-KnowledgeArticleTemplate -Name 'HowToResetPassword'
+New-XurrentKnowledgeArticleTemplate -Name 'HowToResetPassword'
 Creates HowToResetPasswordKnowledgeArticle.md in the current directory.
 ```
 
 ### EXAMPLE 2
 ```
-New-KnowledgeArticleTemplate -Name 'VPN Setup' -Path C:\Articles
+New-XurrentKnowledgeArticleTemplate -Name 'VPN Setup' -Path C:\Articles
 Creates 'VPN SetupKnowledgeArticle.md' in C:\Articles.
 ```
 
